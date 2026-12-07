@@ -1,0 +1,19 @@
+# Agent and planning files stay local, never in this repository
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+PLAN.md
+.claude/
+.agents/
+.gemini/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/

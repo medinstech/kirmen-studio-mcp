@@ -1,0 +1,370 @@
+{
+  "protocol": 1,
+  "tools": [
+    {
+      "name": "status",
+      "description": "Kirmen Studio's state: version, what this installation includes, the open project's name, unsaved changes, generation state and whether the simulation is ready. Always answers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_project",
+      "description": "The open project as it would be saved: mandrel, process values, part targets and the winding plan.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_machine",
+      "description": "A summary of the active machine profile: name, controller family, axis letters and travels, mounted head, unreviewed fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_generation",
+      "description": "A summary of the last generated program: winding time, fibre length, warnings, the capabilities it needs, whether it is stale. Never the program text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_analysis",
+      "description": "One analysis of the loaded simulation, as the right panel and its report compute it: verdict (pass, fail, not_judged, not_evaluated), reason, key numbers and a table of at most 200 rows.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "angle",
+              "coverage",
+              "thickness",
+              "slip",
+              "defects",
+              "reach",
+              "motion"
+            ]
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "pass_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "tolerance_deg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 45
+              },
+              "target_mm": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 500
+              },
+              "tolerance_mm": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "min_clearance_mm": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 500
+              },
+              "block_time_ms": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 50
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_laminate_report",
+      "description": "The laminate report's verdict for the open project (inputs as saved: laminate card, working pressure, cure temperature drop), the governing section and the inputs not entered.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_gcode",
+      "description": "A page of the generated program, the text its file holds.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_view_image",
+      "description": "A PNG of the 3-D simulation view as the user sees it now (their camera and surface mode). To see another angle, ask the user to turn the view.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "current"
+            ]
+          },
+          "max_width": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 2560
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "open_project",
+      "description": "Open a project file (.json) or a shipped example in Kirmen Studio. Refused while the open project has unsaved changes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "A Kirmen Studio project (.json) on a local drive."
+          },
+          "example": {
+            "type": "string",
+            "enum": [
+              "Helical55_p10k1_D300",
+              "Boru_D50_L600_Helical55_Hoop",
+              "Hoop_D300_L1000",
+              "Karma_Hoop_Helical_D300",
+              "CNG_TipIV_Rc150_Lc600_200bar",
+              "Polar_Tank_Rc69_Lc440",
+              "Konik_Frustum_D200-D120_L500",
+              "PV_Kure_Rc75_Karma",
+              "GenisBant_Boru_D440_L800"
+            ],
+            "description": "A shipped example."
+          },
+          "if_revision": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "The revision a read returned: refused when the document changed since."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "generate",
+      "description": "Generate the G-code program of the open project, as the window's Generate button does. Returns a job: follow it with get_job.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "if_revision": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "The revision a read returned: refused when the document changed since."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_job",
+      "description": "A job's state (running, done, failed, refused, cancelled, stale), its progress, its refusal text; waits up to wait_s seconds for it to end. A finished generation carries its summary.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "job_id"
+        ],
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "wait_s": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30.0
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cancel_job",
+      "description": "Stop a running job, as the window's stop button does.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "job_id"
+        ],
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "maxLength": 32
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "export_gcode",
+      "description": "Write the generated program to a file in the MCP output folder (never overwrites). Returns the path and the file's SHA-256.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file_name"
+        ],
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "A file name only (no folder, no extension): written into the MCP output folder."
+          },
+          "if_revision": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "The revision a read returned: refused when the document changed since."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "export_report_pdf",
+      "description": "Write the production report (PDF) to a file in the MCP output folder (never overwrites).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file_name"
+        ],
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "A file name only (no folder, no extension): written into the MCP output folder."
+          },
+          "if_revision": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "The revision a read returned: refused when the document changed since."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
