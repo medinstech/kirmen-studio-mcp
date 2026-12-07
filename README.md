@@ -58,8 +58,10 @@ claude mcp add kirmen-studio -- uvx kirmen-studio-mcp
 
 ### Antigravity
 
-Open the MCP servers panel, edit the raw configuration (`mcp_config.json`)
-and add:
+Add the server to Antigravity's MCP configuration,
+`%USERPROFILE%\.gemini\config\mcp_config.json` (the file Antigravity 1.5
+reads; older releases kept a copy under `.gemini\antigravity*`, which is no
+longer read). Keep the other entries and add:
 
 ```json
 {
@@ -156,7 +158,8 @@ raporunu dışa aktarabilir. Her yanıt Kirmen Studio'nun kendi hesabıdır.
 Kurulum: Kirmen Studio'da **Ayarlar > Yapay zekâ araçları > MCP
 bağlantısına izin ver** seçeneğini açın, sonra yardımcınıza yukarıdaki
 yapılandırmayı ekleyin (Claude Code:
-`claude mcp add kirmen-studio -- uvx kirmen-studio-mcp`). Bağlantı yalnız
+`claude mcp add kirmen-studio -- uvx kirmen-studio-mcp`, Antigravity:
+`%USERPROFILE%\.gemini\config\mcp_config.json`). Bağlantı yalnız
 bu bilgisayardan kabul edilir, anahtar yapılandırmada durmaz. MCP
 bağlantısı temel üründedir. Hata metinleri iki dilde gelir
 (`message_tr`).
