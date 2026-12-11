@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="1000" height="290" role="img" aria-label="An AI assistant talks MCP over stdio to kirmen-studio-mcp, which connects to Kirmen Studio's local endpoint on 127.0.0.1. All three run on the same computer.">
+<title>How kirmen-studio-mcp connects</title>
+<defs>
+<marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#9198a1"/></marker>
+</defs>
+<g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
+<rect x="10" y="10" width="980" height="270" fill="none" stroke="#3d444d" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="26" y="34" text-anchor="start" font-size="13" fill="#9198a1">This computer</text>
+<rect x="30" y="80" width="220" height="130" fill="#151b23" stroke="#9198a1" stroke-width="1.5"/>
+<text x="140" y="128" font-size="18" font-weight="600" fill="#f0f6fc">AI assistant</text>
+<text x="140" y="156" font-size="13" fill="#9198a1">Claude Code, Antigravity,</text>
+<text x="140" y="175" font-size="13" fill="#9198a1">any MCP client</text>
+<rect x="390" y="80" width="220" height="130" fill="#151b23" stroke="#9198a1" stroke-width="1.5"/>
+<text x="500" y="128" font-size="18" font-weight="600" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">kirmen-studio-mcp</text>
+<text x="500" y="156" font-size="13" fill="#9198a1">this package</text>
+<text x="500" y="175" font-size="13" fill="#9198a1">forwards calls and answers</text>
+<rect x="750" y="80" width="220" height="130" fill="#151b23" stroke="#9198a1" stroke-width="1.5"/>
+<text x="860" y="128" font-size="18" font-weight="600" fill="#f0f6fc">Kirmen Studio</text>
+<text x="860" y="156" font-size="13" fill="#9198a1">local endpoint, off until</text>
+<text x="860" y="175" font-size="13" fill="#9198a1">you allow it in Settings</text>
+<line x1="256" y1="145" x2="384" y2="145" stroke="#9198a1" stroke-width="1.5" marker-start="url(#head)" marker-end="url(#head)"/>
+<text x="320" y="132" font-size="13" fill="#f0f6fc">MCP over stdio</text>
+<line x1="616" y1="145" x2="744" y2="145" stroke="#9198a1" stroke-width="1.5" marker-start="url(#head)" marker-end="url(#head)"/>
+<text x="680" y="124" font-size="13" fill="#f0f6fc">127.0.0.1 only</text>
+<text x="680" y="170" font-size="13" fill="#9198a1">fresh key at</text>
+<text x="680" y="187" font-size="13" fill="#9198a1">each start</text>
+<text x="500" y="256" font-size="13" fill="#9198a1">The application computes every answer. No other network connection is made.</text>
+</g>
+</svg>
