@@ -48,7 +48,7 @@
     },
     {
       "name": "get_generation",
-      "description": "A summary of the last generated program: winding time, fibre length, warnings, the capabilities it needs, whether it is stale. Never the program text.",
+      "description": "A summary of the last generated program: winding time, fibre length (in all, per winding and for the transitions between windings, as the program lays it), warnings, the capabilities it needs, whether it is stale. Never the program text.",
       "inputSchema": {
         "type": "object",
         "properties": {},
