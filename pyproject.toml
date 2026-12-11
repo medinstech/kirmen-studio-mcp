@@ -28,6 +28,9 @@ Homepage = "https://kirmen.medinstech.com"
 [project.scripts]
 kirmen-studio-mcp = "kirmen_studio_mcp.server:main"
 
+[tool.hatch.build.targets.sdist]
+exclude = ["docs"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/kirmen_studio_mcp"]
 
