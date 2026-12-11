@@ -87,7 +87,7 @@ Any client that starts a stdio server works the same way: the command is
 | `status` | The application's state: version, open project, unsaved changes, generation, simulation. |
 | `get_project` | The open project as it would be saved: mandrel, process values, part targets, winding plan. |
 | `get_machine` | A summary of the active machine profile. |
-| `get_generation` | A summary of the last generated program: winding time, fibre length, warnings. |
+| `get_generation` | A summary of the last generated program: winding time, fibre length (in all, per winding and for the transitions between windings), warnings, the capabilities it needs, whether it is stale. Never the program text. |
 | `get_analysis` | One analysis of the simulation (`angle`, `coverage`, `thickness`, `slip`, `defects`, `reach`, `motion`): verdict, reason, key numbers, a table. |
 | `get_laminate_report` | The laminate report's verdict for the open project. |
 | `get_gcode` | A page of the generated program. |
@@ -166,4 +166,4 @@ bağlantısı temel üründedir. Hata metinleri iki dilde gelir
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](https://github.com/medinstech/kirmen-studio-mcp/blob/master/LICENSE).
