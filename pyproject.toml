@@ -23,7 +23,7 @@ classifiers = [
 test = ["pytest>=8", "anyio>=4"]
 
 [project.urls]
-Homepage = "https://kirmen.medinstech.com"
+Homepage = "https://medinstech.com/en/kirmen/"
 
 [project.scripts]
 kirmen-studio-mcp = "kirmen_studio_mcp.server:main"

@@ -1,17 +1,19 @@
 <!-- mcp-name: io.github.medinstech/kirmen-studio-mcp -->
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/medinstech/kirmen-studio-mcp/v0.1.0/docs/images/logo-on-dark.svg">
-    <img alt="Kirmen Studio" src="https://raw.githubusercontent.com/medinstech/kirmen-studio-mcp/v0.1.0/docs/images/logo-on-light.svg" width="360">
-  </picture>
+  <a href="https://medinstech.com/en/kirmen/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/medinstech/kirmen-studio-mcp/v0.1.0/docs/images/logo-on-dark.svg">
+      <img alt="Kirmen Studio" src="https://raw.githubusercontent.com/medinstech/kirmen-studio-mcp/v0.1.0/docs/images/logo-on-light.svg" width="360">
+    </picture>
+  </a>
 </p>
 
 # kirmen-studio-mcp
 
 An [MCP](https://modelcontextprotocol.io) server that lets AI assistants
 such as Claude Code and Antigravity work with
-[Kirmen Studio](https://kirmen.medinstech.com), the filament winding
+[Kirmen Studio](https://medinstech.com/en/kirmen/), the filament winding
 application, running on the same computer.
 
 <p align="center">
