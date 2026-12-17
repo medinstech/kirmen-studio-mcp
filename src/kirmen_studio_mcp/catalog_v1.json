@@ -210,7 +210,7 @@
           "example": {
             "type": "string",
             "enum": [
-              "Helical55_p10k1_D300",
+              "Helical55_p10k1_D110_L1000",
               "Boru_D50_L600_Helical55_Hoop",
               "Hoop_D300_L1000",
               "Karma_Hoop_Helical_D300",
