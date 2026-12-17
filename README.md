@@ -122,7 +122,7 @@ what to do.
 
 ## Requirements
 
-- Windows, with Kirmen Studio 0.5 or newer.
+- Windows, with Kirmen Studio 0.6 or newer.
 - **Allow MCP connections** turned on in Kirmen Studio's settings.
 - [uv](https://docs.astral.sh/uv/), or Python 3.10 or newer.
 
@@ -131,9 +131,9 @@ The MCP connection is part of the base product.
 ## Set up
 
 1. In Kirmen Studio, open **Settings > General**, find **Artificial
-   intelligence tools** and turn on **Allow MCP connections**. In recent
-   releases **Copy the configuration** copies the entry shown below for
-   Antigravity and other clients.
+   intelligence tools** and turn on **Allow MCP connections**. In the same
+   section **Copy the configuration** copies the entry shown below for
+   Antigravity and other clients, and **Setup steps** opens this page.
 2. Add the server to your assistant.
 
 ### Claude Code
