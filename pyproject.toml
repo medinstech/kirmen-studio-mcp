@@ -24,6 +24,8 @@ test = ["pytest>=8", "anyio>=4"]
 
 [project.urls]
 Homepage = "https://medinstech.com/en/kirmen/"
+Source = "https://github.com/medinstech/kirmen-studio-mcp"
+Issues = "https://github.com/medinstech/kirmen-studio-mcp/issues"
 
 [project.scripts]
 kirmen-studio-mcp = "kirmen_studio_mcp.server:main"
