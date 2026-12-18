@@ -11,6 +11,11 @@
 
 # kirmen-studio-mcp
 
+[![PyPI](https://img.shields.io/pypi/v/kirmen-studio-mcp)](https://pypi.org/project/kirmen-studio-mcp/)
+[![Python](https://img.shields.io/pypi/pyversions/kirmen-studio-mcp)](https://pypi.org/project/kirmen-studio-mcp/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/medinstech/kirmen-studio-mcp/blob/master/LICENSE)
+[![Tests](https://github.com/medinstech/kirmen-studio-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/medinstech/kirmen-studio-mcp/actions/workflows/test.yml)
+
 An [MCP](https://modelcontextprotocol.io) server that lets AI assistants
 such as Claude Code and Antigravity work with
 [Kirmen Studio](https://medinstech.com/en/kirmen/), the filament winding
@@ -45,6 +50,18 @@ show.
 The assistant answers from the tools below. It never edits the project
 itself: you change values in Kirmen Studio, the assistant reads, generates
 and checks.
+
+## What the assistant reads
+
+The same results Kirmen Studio shows in its own windows.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img alt="The CNG tank in the 3-D view with the analysis panel: coverage 100%, the verdict PASS." src="https://raw.githubusercontent.com/medinstech/kirmen-studio-mcp/v0.1.0/docs/images/gallery-coverage.png"><br>Coverage</td>
+    <td align="center" width="33%"><img alt="Wall thickness map of the CNG tank in band passes and millimetres." src="https://raw.githubusercontent.com/medinstech/kirmen-studio-mcp/v0.1.0/docs/images/gallery-thickness.png"><br>Wall thickness</td>
+    <td align="center" width="33%"><img alt="Winding angle validation report of the CNG tank: every winding PASS." src="https://raw.githubusercontent.com/medinstech/kirmen-studio-mcp/v0.1.0/docs/images/gallery-angle.png"><br>Winding angle</td>
+  </tr>
+</table>
 
 ## Tools
 

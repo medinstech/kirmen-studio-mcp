@@ -14,6 +14,11 @@ dependencies = ["mcp>=1.10,<2"]
 keywords = ["mcp", "model-context-protocol", "filament-winding", "composites", "g-code", "kirmen-studio"]
 classifiers = [
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Operating System :: Microsoft :: Windows",
     "Intended Audience :: Manufacturing",
     "Topic :: Scientific/Engineering",
