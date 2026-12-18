@@ -117,7 +117,7 @@ what to do.
   assistant, nothing else.
 
 <p align="center">
-  <img alt="Settings, General page: the Artificial intelligence tools section with Allow MCP connections turned on, the status line and the Copy the configuration button." src="https://raw.githubusercontent.com/medinstech/kirmen-studio-mcp/v0.1.0/docs/images/settings-mcp.png" width="640">
+  <img alt="Settings, General page: the Artificial intelligence tools section with Allow MCP connections turned on, the status line and the Copy the configuration and Setup steps buttons." src="https://raw.githubusercontent.com/medinstech/kirmen-studio-mcp/v0.1.0/docs/images/settings-mcp.png" width="640">
 </p>
 
 ## Requirements
